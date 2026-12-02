@@ -84,8 +84,9 @@ class WindowsFont:
         return Letter(metrics.width, metrics.height, metrics.origin.x, metrics.origin.y, metrics.advance, coverage)
 
 
-def paint_line(pixels, width, height, text, baseline, font, color, jitter=None, left=None):
-    letters = [font.rasterize(c) for c in text]
+def paint_line(pixels, width, height, text, baseline, font, color, jitter=None, left=None, *, glyphs=None):
+    glyphs = glyphs or {}
+    letters = [glyphs.get(c) or font.rasterize(c) for c in text]
     advance = sum(letter.advance for letter in letters)
     cursor = (width - advance) // 2 if left is None else left
     assert 0 <= cursor <= width - advance
@@ -136,7 +137,22 @@ def warning_sign():
     with WindowsFont("Segoe Print", 19, 700) as font:
         paint_line(data, w, h, "NIKOMU", 24, font, (167, 144, 100), rng)
     with WindowsFont("Segoe Print", 13, 700) as font:
-        paint_line(data, w, h, "NIE UFAJ", 49, font, (159, 34, 36), rng)
+        original = font.rasterize("N")
+        strokes = (
+            ".++....+#",
+            ".##....##",
+            ".##+...##",
+            ".#+#+..#+",
+            "+#.+#+.#+",
+            "##..+####",
+            "##...+###",
+            "#+....##+",
+            "#.....+#+",
+        )
+        opacity = {".": 0, "+": 36, "#": 62}
+        coverage = tuple(tuple(opacity[pixel] for pixel in row) for row in strokes)
+        first_letter = Letter(len(strokes[0]), len(strokes), original.left, original.top, original.advance, coverage)
+        paint_line(data, w, h, "NIE UFAJ", 49, font, (159, 34, 36), rng, glyphs={"N": first_letter})
     return texture_mips(data, w, h)
 
 

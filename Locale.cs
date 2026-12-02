@@ -230,6 +230,7 @@ namespace CloverPit.Polish
                 BindImage(image, Variant(image.texture));
             if (fallback)
                 ExtendFonts();
+            layout.RefreshPosters();
         }
 
         private void ExtendFonts()
@@ -244,6 +245,8 @@ namespace CloverPit.Polish
                     continue;
                 if (font.fallbackFontAssetTable == null)
                     font.fallbackFontAssetTable = new List<TMP_FontAsset>();
+                if (font.name == "FontMain")
+                    fallback.normalSpacingOffset = font.normalSpacingOffset + 3f;
                 font.fallbackFontAssetTable.Insert(0, fallback);
                 updated.Add(font);
             }

@@ -1,6 +1,6 @@
 # Integracja CloverPit PL
 
-CloverPit PL v1.0.2 dodaje język `pl` do CloverPit i Unholy Fusion w kompilacji Steam **22785177**. Dane obejmują **1 542 klucze I2 Localization** i **40 wariantów tekstur**. Rozmiary tekstur, format pikseli i poziomy mipmap odpowiadają zasobom źródłowym.
+CloverPit PL v1.0.3 dodaje język `pl` do CloverPit i Unholy Fusion w kompilacji Steam **22785177**. Dane obejmują **1 542 klucze I2 Localization** i **40 wariantów tekstur**. Rozmiary tekstur, format pikseli i poziomy mipmap odpowiadają zasobom źródłowym.
 
 ## Pliki zmieniane przez instalator
 
@@ -24,8 +24,8 @@ Instalator potwierdza kompilację za pomocą SHA-256 pliku `Managed/Assembly-CSh
 | Język | Rejestruje `pl` i osobną pozycję **Polski**. Indeks języka `13` dotyczy tej kompilacji moda. |
 | Teksty | Ładuje `pl.json`. Kompilacja sprawdza zgodność kluczy, znaczników i pól dynamicznych z oryginalną tabelą gry. |
 | Czcionka | Korzysta ze standardowych fontów gry i dodaje brakujące polskie glify Bebas Neue. |
-| Interfejs | Dopasowuje nagłówek liczby rund w bankomacie i centruje podpis mobilnej wersji przy ikonie. |
-| Tekstury | Tworzy warianty w pamięci z oryginalnych pikseli. Dotyczy m.in. talizmanów, kart pamięci, plakatów, napisu „PAKIET PAMIĘCI” i banera DLC. |
+| Interfejs | Dopasowuje nagłówek liczby rund w bankomacie. Podpis mobilnej wersji wyrównuje do ikony na ekranie także podczas animacji po najechaniu. Koryguje odstępy polskich znaków w menu i napisów mnożników na tablicach. |
+| Tekstury | Tworzy warianty w pamięci z oryginalnych pikseli. Dotyczy m.in. talizmanów, kart pamięci, plakatów, napisu „PAKIET PAMIĘCI”, graffiti „NIE UFAJ” i banera DLC. |
 | Naklejka | Opcjonalny PNG 64 × 51 jest wyświetlany w scenie pokoju samodzielnie, obok Raccoin. |
 
 Po zmianie języka moduł przywraca przypisania tekstur, ustawienia tekstu i czcionki. Naklejka polskiej wersji korzysta z oddzielnego pliku.

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,6 +9,8 @@ namespace CloverPit.Polish
 {
     internal sealed class TextLayout
     {
+        private const float MinimumPosterSpacing = -9f;
+        private readonly Dictionary<TMP_Text, float> posterSpacing = new Dictionary<TMP_Text, float>();
         private MobileCaption mobile;
         private AtmHeader atm;
 
@@ -37,12 +41,32 @@ namespace CloverPit.Polish
             }
         }
 
+        public void RefreshPosters()
+        {
+            foreach (var label in posterSpacing.Keys.Where(label => !label).ToArray())
+                posterSpacing.Remove(label);
+
+            foreach (var poster in Resources.FindObjectsOfTypeAll<PosterScript>())
+            {
+                TMP_Text label = poster.text;
+                if (!label || !label.gameObject.scene.IsValid() || label.characterSpacing >= MinimumPosterSpacing ||
+                    posterSpacing.ContainsKey(label))
+                    continue;
+                posterSpacing.Add(label, label.characterSpacing);
+                label.characterSpacing = MinimumPosterSpacing;
+            }
+        }
+
         public void Restore()
         {
             if (mobile != null)
                 mobile.Restore();
             if (atm != null)
                 atm.Restore();
+            foreach (var poster in posterSpacing)
+                if (poster.Key && poster.Key.characterSpacing == MinimumPosterSpacing)
+                    poster.Key.characterSpacing = poster.Value;
+            posterSpacing.Clear();
             mobile = null;
             atm = null;
         }
@@ -51,9 +75,9 @@ namespace CloverPit.Polish
         {
             public readonly MainMenuScript Menu;
             private readonly TMP_Text label;
+            private readonly RectTransform icon;
             private readonly Vector2 originalPosition;
             private readonly TextWrappingModes wrapping;
-            private readonly VerticalAlignmentOptions verticalAlignment;
 
             public MobileCaption(MainMenuScript menu)
             {
@@ -61,26 +85,74 @@ namespace CloverPit.Polish
                 label = menu.adMobileText;
                 originalPosition = label.rectTransform.anchoredPosition;
                 wrapping = label.textWrappingMode;
-                verticalAlignment = label.verticalAlignment;
                 label.textWrappingMode = TextWrappingModes.NoWrap;
 
-                var icon = menu.adMobileRect.GetComponentInChildren<RawImage>(true);
-                if (!icon)
+                var image = menu.adMobileRect.GetComponentInChildren<RawImage>(true);
+                icon = image ? image.rectTransform : null;
+                if (icon)
+                    Canvas.willRenderCanvases += Align;
+            }
+
+            private void Align()
+            {
+                if (!icon || !label || !label.isActiveAndEnabled)
                     return;
-                RectTransform iconRect = icon.rectTransform;
-                RectTransform captionRect = label.rectTransform;
-                Vector3 offset = iconRect.TransformPoint(iconRect.rect.center) -
-                    captionRect.TransformPoint(captionRect.rect.center);
-                captionRect.anchoredPosition += Vector2.up * menu.adMobileRect.InverseTransformVector(offset).y;
-                label.verticalAlignment = VerticalAlignmentOptions.Geometry;
+
+                if (label.havePropertiesChanged)
+                    label.ForceMeshUpdate();
+
+                TMP_TextInfo text = label.textInfo;
+                float bottom = float.PositiveInfinity;
+                float top = float.NegativeInfinity;
+                for (int i = 0; i < text.characterCount; i++)
+                {
+                    TMP_CharacterInfo glyph = text.characterInfo[i];
+                    if (!glyph.isVisible || glyph.elementType != TMP_TextElementType.Character)
+                        continue;
+                    bottom = Mathf.Min(bottom, glyph.bottomLeft.y);
+                    top = Mathf.Max(top, glyph.topRight.y);
+                }
+                if (bottom > top)
+                    return;
+
+                RectTransform holder = Menu.adMobileRect;
+                RectTransform caption = label.rectTransform;
+                Vector3 textCenter = caption.TransformPoint(0f, (bottom + top) * .5f, 0f);
+                Vector3 iconCenter = icon.TransformPoint(icon.rect.center);
+                Canvas canvas = label.canvas;
+                if (canvas)
+                    canvas = canvas.rootCanvas;
+                Camera camera = canvas && canvas.renderMode != RenderMode.ScreenSpaceOverlay
+                    ? (canvas.worldCamera ? canvas.worldCamera : Camera.main) : null;
+                float offset = VerticalOffset(holder, camera, textCenter, iconCenter);
+                if (Mathf.Abs(offset) > .00001f)
+                    caption.anchoredPosition += Vector2.up * offset;
+            }
+
+            private static float VerticalOffset(RectTransform holder, Camera camera, Vector3 textCenter, Vector3 iconCenter)
+            {
+                if (!camera)
+                    return holder.InverseTransformVector(iconCenter - textCenter).y;
+
+                Vector3 view = camera.WorldToViewportPoint(iconCenter);
+                float near = camera.nearClipPlane;
+                if (view.z <= near || camera.WorldToViewportPoint(textCenter).z <= near)
+                    return 0f;
+
+                var horizontal = new Plane(
+                    camera.ViewportToWorldPoint(new Vector3(0f, view.y, near)),
+                    camera.ViewportToWorldPoint(new Vector3(1f, view.y, near)),
+                    camera.ViewportToWorldPoint(new Vector3(0f, view.y, near + 1f)));
+                float direction = Vector3.Dot(horizontal.normal, holder.TransformVector(Vector3.up));
+                return Mathf.Abs(direction) > .0001f ? -horizontal.GetDistanceToPoint(textCenter) / direction : 0f;
             }
 
             public void Restore()
             {
+                Canvas.willRenderCanvases -= Align;
                 if (!label)
                     return;
                 label.textWrappingMode = wrapping;
-                label.verticalAlignment = verticalAlignment;
                 label.rectTransform.anchoredPosition = originalPosition;
             }
         }
