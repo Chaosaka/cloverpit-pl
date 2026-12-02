@@ -15,15 +15,11 @@ Po polsku są menu, dialogi, opisy talizmanów, karty pamięci i napisy końcowe
 
 Opcjonalna naklejka wygląda zza krawędzi półki obok Raccoin, gdy aktywny jest polski. Aby ją wyłączyć, ponownie uruchom instalator i zainstaluj spolszczenie z odznaczonym polem.
 
-## Zgodność z CloverPit UA
-
-**CloverPit PL v1.0.2** i **CloverPit UA v1.2.6** można instalować w dowolnej kolejności w tej samej kopii gry. W menu pojawiają się osobne pozycje **Polski** i **Українська**. Gra przełącza teksty i tekstury przy zmianie języka. Naklejka Chaos ma osobne ustawienia w każdym tłumaczeniu.
-
-Jeśli używasz wcześniejszej wersji CloverPit UA, zaktualizuj ją do **v1.2.6** przed instalacją lub usuwaniem tłumaczeń. [CloverPit UA](https://github.com/Chaosaka/cloverpit-ua)
-
 ## Instalacja ręczna i odinstalowanie
 
 [Instrukcja ręczna](MANUAL.md) opisuje instalację z plików w katalogu `manual/` i usuwanie wpisów własnego modułu. W instalatorze przycisk **Usuń polski** usuwa spolszczenie. Jeśli w ustawieniach gry wybrano polski, instalator przełącza ten zapis na angielski.
+
+Spolszczenie jest zgodne z [CloverPit UA v1.2.6](https://github.com/Chaosaka/cloverpit-ua/releases/tag/v1.2.6).
 
 ## Budowanie
 
