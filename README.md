@@ -2,7 +2,7 @@
 
 Fanowskie spolszczenie **CloverPit** i dodatku **Unholy Fusion** na Windows. CloverPit PL **v1.0.2** obsługuje kompilację Steam **22785177** i obejmuje **1 542 wpisy tekstowe** oraz **40 wariantów tekstur**.
 
-[Pobierz CloverPit PL v1.0.2](https://raw.githubusercontent.com/Chaosaka/cloverpit-pl/main/download/CloverPit-PL-v1.0.2-22785177.zip) · [Zrzuty ekranu](screenshots/README.md) · [Instalacja ręczna](MANUAL.md) · [Dokumentacja techniczna](INTEGRATION.md)
+[Pobierz CloverPit PL v1.0.2](https://github.com/Chaosaka/cloverpit-pl/releases/download/v1.0.2/CloverPit-PL-v1.0.2-22785177.zip) · [Wydania](https://github.com/Chaosaka/cloverpit-pl/releases) · [Zrzuty ekranu](screenshots/README.md) · [Instalacja ręczna](MANUAL.md) · [Dokumentacja techniczna](INTEGRATION.md)
 
 Po polsku są menu, dialogi, opisy talizmanów, karty pamięci i napisy końcowe. Przetłumaczone napisy na przedmiotach zachowują pikselową stylistykę gry. „PAKIET PAMIĘCI” wygląda jak złożony z papierowych wycinków, a szyld bankomatu zachowuje napis **ATM**. Polskie znaki korzystają z tej samej rodziny Bebas Neue co tekst pozostałych wersji łacińskich.
 
